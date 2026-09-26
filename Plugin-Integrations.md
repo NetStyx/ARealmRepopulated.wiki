@@ -1,0 +1,201 @@
+# Plugin Integrations
+
+A Realm Repopulated defines its actors in its scenario files and handles their whole lifecycle in its
+own code. However, if you also use modding plugins such as **Penumbra**, **Glamourer** or
+**Customize+** and want them to handle certain aspects, you can let them work on these actors. None
+of these plugins are required, and ARRP does not talk to them. It only makes its actors recognisable
+to them.
+
+## How it works
+
+The common modding plugins recognise a character by two things: its **name** and its **home world**.
+
+By default, an ARRP actor has no fixed name and is only told apart by a number that changes with every
+spawn. That keeps actors from getting in each other's way, but leaves the modding plugins nothing to
+hold on to. To change that, you give an actor a **stable actor name** (`Arrp Mira`, for example). The
+actor then shows up like an ordinary player character with that name and your home world. In the
+other plugin you set up that name and world just like you would for any other character.
+
+## Requirements
+
+The **Integration** tab in the actor inspector only shows up while **Penumbra** or **Customize+** is
+loaded. Glamourer needs Penumbra, so it's covered too. If you load one of them while the editor is
+open, the tab appears without a restart.
+
+## Step 1: Give the actor a stable name
+
+1. Open the scenario in the scenario editor and select the actor.
+2. Switch to the **Integration** tab.
+3. Fill in **Stable actor name**:
+   - Leave the checkbox in front of the field **ticked**. ARRP then puts `Arrp ` in front of whatever
+     you type, so the full name is always valid.
+   - Type the second part of the name, e.g. `Mira`. It can be 2 to 15 latin letters, with hyphens and
+     apostrophes allowed between letters. Anything else is removed as you type, and the name is
+     capitalised the way the game expects (`mIRA` becomes `Mira`).
+   - You can also click the **trowel** button to get a random valid name, if you don't need a
+     readable one.
+4. Click the **copy** button next to the field. It copies the full name (`Arrp Mira`) so you can
+   paste it into the other plugin.
+5. Save the scenario. The name takes effect the next time the actor spawns. If an actor is already
+   standing around, `/arrp reload` respawns it.
+
+Once a name is set, it's shown next to the actor's title in the inspector.
+
+### The home world
+
+An actor always takes the **home world of the character you're logged in with**. That's the world
+you pick in the other plugins, even while you're visiting another world.
+
+If you play several characters on different home worlds, the same actor has a different home world
+on each of them. Set it up once per home world in the modding plugins, or pick **Any World** in
+their world selection so a single entry matches all of them.
+
+### Without the prefix
+
+If you untick the actor name checkbox, you can type any name without restrictions. The other plugins
+expect a name that follows the game's naming rules, though: two parts, each starting with a capital letter,
+letters plus the odd hyphen or apostrophe. Without the prefix they may not recognise the actor at
+all. Only use this if you know the plugin you're targeting accepts the name. If you are playing in
+a different region, then the naming rules of that region apply.
+
+## Step 2: Set up the other plugins
+
+Your actors can never be targeted, so the "use current target" buttons in other plugins won't pick
+them up. **Always type or paste the name** and choose the world by hand.
+
+### Penumbra: mods
+
+Give the actor its own mod collection:
+
+1. Open Penumbra and go to the **Collections** tab.
+2. Under **Individual Assignments**, add a **Player** with the actor's full stable name (e.g.
+   `Arrp Mira`) and your home world.
+3. Assign the collection that holds the mods for this actor.
+
+### Glamourer: designs
+
+Use **Automation**, not the **Actors** tab:
+
+1. Open Glamourer and go to the **Automation** tab.
+2. Create a new design set for a **Player** with the actor's full stable name and your home world.
+3. Add the design(s) you want and enable the set.
+
+Changes you make to an actor in Glamourer's **Actors** tab are only kept in memory. They survive a
+respawn or a zone change (unless Glamourer is set to revert manual changes on zone change), but
+they're gone after a game restart or a Glamourer reload. Automation is saved and applies every time
+the actor spawns.
+
+A Glamourer design decides how the actor looks, so also tick
+[Leave appearance to other plugins](#step-3-let-the-other-plugin-handle-the-appearance).
+
+#### Syncing up after a change
+
+After you change the actor's automation, or tick or untick **Leave appearance to other plugins**
+(Step 3), the actor may not look right straight away. Glamourer still remembers how the actor looked
+before the change and compares the next spawn against that, so the first spawn after a change can
+still come out wrong.
+
+This only needs sorting out once. Either run `/arrp reload` a few times until the actor looks right,
+or select the actor in Glamourer's **Actors** tab and reapply its automation by hand. After that, it
+stays in sync on every spawn.
+
+### Customize+: body scaling
+
+1. Open Customize+ and create a profile (or pick an existing one).
+2. Assign it to the character with the actor's full stable name and your home world.
+3. Enable the profile.
+
+## Step 3: Let the other plugin handle the appearance
+
+> **Rule of thumb:** if another plugin should decide how the actor looks, tick
+> **Leave appearance to other plugins** in the **Integration** tab.
+
+The option shows up once the actor has a stable name.
+
+### What the option changes
+
+Every time an actor spawns, two things happen one after the other:
+
+1. **ARRP dresses the actor** in the appearance from the editor.
+2. **The other plugins change it**: Glamourer applies its design, Penumbra its mods, Customize+ its
+   scaling.
+
+So what you see is always ARRP's appearance with the other plugin's changes on top. The option
+decides what that bottom layer is:
+
+- **Unticked (default):** the bottom layer is whatever you set up in the editor. The other plugin
+  builds on top of that, so the same design can turn out differently on two actors that look
+  different in ARRP.
+- **Ticked:** ARRP leaves its own appearance out and every spawn starts from the same plain default
+  appearance. The other plugin always gets the same starting point, so the actor looks exactly the
+  way the plugin says, every time and everywhere. The **NPC Model** and **NPC Equipment** tabs are
+  hidden, and the **Setup** tab shows a note that the appearance is handled elsewhere.
+
+### When to tick it
+
+- **You use a Glamourer design.** Glamourer remembers what a character looked like when it first saw
+  it. If the character later spawns as a different clan or gender, Glamourer assumes the game
+  changed it on purpose, and drops the design's body and face changes (the gear stays). With the
+  option ticked, the actor always spawns the same way, so this never happens.
+- **The same stable name is used by more than one actor** (see
+  [One name, one look](#one-name-one-look)).
+
+### When to leave it unticked
+
+When you want to keep the look you built in ARRP and only add to it, for example Penumbra mods that
+swap textures, or Customize+ scaling. Then ARRP's appearance is the one you want to see, and the
+other plugin only refines it.
+
+## One name, one look
+
+The other plugins know nothing about ARRP scenarios. For them, `Arrp Mira` from your home world is one
+character, whatever scenario or zone she appears in. They'll apply the same design, mods and
+scaling to every actor with that name.
+
+Whether those actors end up looking the same depends on what ARRP puts underneath. With the option
+unticked, each of them brings its own ARRP appearance, and the same design lands on a different base
+each time. With the option ticked on all of them, they all start from the same plain default, and
+the other plugin's look is all that's left.
+
+- **Reuse a name on purpose** if you want the same character in several scenarios, for example a
+  shopkeeper who shows up in two different zones. Set her up once in the other plugin, and tick
+  **Leave appearance to other plugins** on every actor with that name.
+- **Use different names** for characters that should look different, even if they're in different
+  scenarios.
+
+## Sharing scenarios
+
+A scenario file only stores the actor's name and the **Leave appearance to other plugins** setting.
+Your mods, designs and profiles stay in the other plugins' settings on your computer.
+
+If you share a scenario, the person you share it with has to set up their own entries, for their own
+home world. Let them know which mods or designs you used.
+
+## Troubleshooting
+
+**The Integration tab doesn't show up.**
+Neither Penumbra nor Customize+ is loaded. Enable one of them in the Dalamud plugin installer.
+
+**The other plugin doesn't apply to the actor.**
+- Check the name, including the `Arrp ` part, and compare it with the copy button's result.
+- Check the world: it must be the home world of the character you're logged in with, not the world
+  you're visiting, unless the entry is set to **Any World**.
+- Make sure the name uses the prefix, or follows the game's naming rules.
+- Respawn the actor with `/arrp reload`.
+
+**The actor doesn't look right after changing the automation or the appearance option.**
+Glamourer still compares it against the look from before the change. See
+[Syncing up after a change](#syncing-up-after-a-change).
+
+**The Glamourer look is gone after restarting the game.**
+It was set in Glamourer's **Actors** tab, which isn't saved. Use an **Automation** design set instead.
+
+**Only the gear of a Glamourer design shows up; the body and face changes don't.**
+The actor spawned with a different clan or gender than Glamourer remembers. Tick
+**Leave appearance to other plugins** for that actor, so it always spawns from the same default.
+
+**Actors with the same name look different in different scenarios.**
+The other plugin applies the same changes to all of them, but each one starts from its own ARRP
+appearance. Tick **Leave appearance to other plugins** on every actor with that name, so they all
+start from the same default and only the other plugin's look remains. If they're meant to be
+different characters, give them different names instead.
