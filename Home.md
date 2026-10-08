@@ -16,7 +16,8 @@ sent to the server.
 - [Scenario Editor](Scenario-Editor): the editor window and how a scenario is put together
 - [Actors and Appearance](Actors-and-Appearance): placing actors and choosing their look
 - [Actions](Actions): what an actor can do and how several actors are kept in step
-- [Scenario Conditions](Scenario-Conditions): running a scenario only at certain times, in certain weather or by chance
+- [Scenario Conditions](Scenario-Conditions): running a scenario only at certain times, in certain
+  weather or by chance
 
 **Managing the plugin**
 - [Settings](Settings): the options tab, actor limits and the server info bar entry

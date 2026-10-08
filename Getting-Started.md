@@ -6,11 +6,13 @@ How to install A Realm Repopulated and bring your first actor to life.
 
 ARRP is in the official Dalamud plugin repository, so there is nothing to add first.
 
-1. Open the dalamud plugin installer by selecting it from the main menu or type `/xlplugins` in the chat to open it directly.
+1. Open the Dalamud plugin installer from the main menu, or type `/xlplugins` in the chat to open
+   it directly.
 2. Search for **A Realm Repopulated** under **All Plugins**.
 3. Click **Install**.
 
-The plugin has a single window, you can open it by hitting the settings button in the plugin entry.
+The plugin has a single window. You open it with the settings button in its entry in the plugin
+installer.
 
 ## The commands
 

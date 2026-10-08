@@ -1,17 +1,17 @@
 # Plugin Integrations
 
 A Realm Repopulated defines its actors in its scenario files and handles their whole lifecycle in its
-own code. However, if you also use modding plugins such as **Penumbra**, **Glamourer** or
-**Customize+** and want them to handle certain aspects, you can let them work on these actors. None
-of these plugins are required, and ARRP does not talk to them. It only makes its actors recognizable
-to them.
+own code. However, if you also use modding plugins, for mods, complete looks or body proportions,
+and want them to handle certain aspects, you can let them work on these actors. None of these
+plugins are required, and ARRP does not talk to them. It only makes its actors recognizable to
+them.
 
 > **Please read before asking for help**
 >
 > A Realm Repopulated is distributed through the **official Dalamud plugin repository**. Plugins
 > listed there follow the Dalamud plugin guidelines, and those guidelines rule out official support
-> for third party plugins, meaning anything installed from a custom repository. Penumbra, Glamourer
-> and Customize+ are all third party plugins.
+> for third party plugins, meaning anything installed from a custom repository. The modding plugins
+> this page talks about are all third party plugins.
 >
 > What that means for you:
 >
@@ -39,8 +39,8 @@ other plugin you set up that name and world just like you would for any other ch
 
 ## Requirements
 
-The **Integration** tab in the actor inspector only shows up while **Penumbra** or **Customize+** is
-loaded. Glamourer needs Penumbra, so its covered too. If you load one of them while the editor is
+The **Integration** tab in the actor inspector only shows up while one of the modding plugins from
+[Step 2](#step-2-set-up-the-other-plugins) is loaded. If you load one of them while the editor is
 open, the tab appears without a restart.
 
 ## Step 1: Give the actor a stable name
@@ -73,11 +73,11 @@ their world selection so a single entry matches all of them.
 
 ### Without the prefix
 
-If you untick the actor name checkbox, you can type any name without restrictions. The other plugins
-expect a name that follows the games naming rules, though: two parts, each starting with a capital letter,
-letters plus the odd hyphen or apostrophe. Without the prefix they may not recognize the actor at
-all. Only use this if you know the plugin youre targeting accepts the name. If you are playing in
-a different region, then the naming rules of that region apply.
+If you untick the actor name checkbox, you can type any name without restrictions. The other
+plugins expect a name that follows the games naming rules, though: two parts, each starting with a
+capital letter, letters plus the odd hyphen or apostrophe. Without the prefix they may not recognize
+the actor at all. Only use this if you know the plugin youre targeting accepts the name. If you are
+playing in a different region, the naming rules of that region apply.
 
 ## Step 2: Set up the other plugins
 
@@ -95,7 +95,8 @@ Give the actor its own mod collection:
 
 ### Glamourer: designs
 
-Use **Automation**, not the **Actors** tab:
+Glamourer needs Penumbra, so the **Integration** tab shows up for it too. Use **Automation**, not
+the **Actors** tab:
 
 1. Open Glamourer and go to the **Automation** tab.
 2. Create a new design set for a **Player** with the actors full stable name and your home world.
@@ -138,8 +139,7 @@ The option shows up once the actor has a stable name.
 Every time an actor spawns, two things happen one after the other:
 
 1. **ARRP dresses the actor** in the appearance from the editor.
-2. **The other plugins change it**: Glamourer applies its design, Penumbra its mods, Customize+ its
-   scaling.
+2. **The other plugins change it**: they apply their complete looks, mods and body scaling.
 
 So what you see is always ARRPs appearance with the other plugins changes on top. The option
 decides what that bottom layer is:
@@ -154,17 +154,17 @@ decides what that bottom layer is:
 
 ### When to tick it
 
-- **You use a Glamourer design.** Glamourer remembers what a character looked like when it first saw
-  it. If the character later spawns as a different clan or gender, Glamourer assumes the game
-  changed it on purpose, and drops the designs body and face changes (the gear stays). With the
-  option ticked, the actor always spawns the same way, so this never happens.
+- **Another plugin applies a complete look.** Such a plugin can remember what a character looked
+  like when it first saw it. If the character later spawns as a different clan or gender, the plugin
+  assumes the game changed it on purpose, and drops the body and face changes of the look (the gear
+  stays). With the option ticked, the actor always spawns the same way, so this never happens.
 - **The same stable name is used by more than one actor** (see
   [One name, one look](#one-name-one-look)).
 
 ### When to leave it unticked
 
-When you want to keep the look you built in ARRP and only add to it, for example Penumbra mods that
-swap textures, or Customize+ scaling. Then ARRPs appearance is the one you want to see, and the
+When you want to keep the look you built in ARRP and only add to it, for example with mods that
+swap textures, or with body scaling. Then ARRPs appearance is the one you want to see, and the
 other plugin only refines it.
 
 ## One name, one look
@@ -195,7 +195,8 @@ home world. Let them know which mods or designs you used.
 ## Troubleshooting
 
 **The Integration tab doesnt show up.**
-Neither Penumbra nor Customize+ is loaded. Enable one of them in the Dalamud plugin installer.
+None of the modding plugins from [Step 2](#step-2-set-up-the-other-plugins) is loaded. Enable one of
+them.
 
 **The other plugin doesnt apply to the actor.**
 - Check the name, including the `Arrp ` part, and compare it with the copy buttons result.
@@ -204,15 +205,16 @@ Neither Penumbra nor Customize+ is loaded. Enable one of them in the Dalamud plu
 - Make sure the name uses the prefix, or follows the games naming rules.
 - Respawn the actor with `/arrp reload`.
 
-**The actor doesnt look right after changing the automation or the appearance option.**
-Glamourer still compares it against the look from before the change. See
+**The actor doesnt look right after changing its look or the appearance option.**
+The other plugin still compares it against the look from before the change. See
 [Syncing up after a change](#syncing-up-after-a-change).
 
-**The Glamourer look is gone after restarting the game.**
-It was set in Glamourers **Actors** tab, which isnt saved. Use an **Automation** design set instead.
+**The look is gone after restarting the game.**
+It was set as a manual change, which is not saved. Set it up as described in
+[Step 2](#step-2-set-up-the-other-plugins) instead.
 
-**Only the gear of a Glamourer design shows up; the body and face changes dont.**
-The actor spawned with a different clan or gender than Glamourer remembers. Tick
+**Only the gear of a look shows up; the body and face changes dont.**
+The actor spawned with a different clan or gender than the other plugin remembers. Tick
 **Leave appearance to other plugins** for that actor, so it always spawns from the same default.
 
 **Actors with the same name look different in different scenarios.**

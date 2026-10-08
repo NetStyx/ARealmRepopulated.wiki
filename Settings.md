@@ -58,9 +58,9 @@ example because another scenario finished, it comes out on its own.
 ### Why it cannot go higher
 
 The game has a fixed number of slots for characters it draws on your client, and it uses them for
-its own things too: cutscene actors, minions, and so on. Running out of them (probably) crashes the game. So on
-top of the soft limit there is a hard limit of 180 objects, counting everything on your client, not
-only ARRP actors. It cannot be raised.
+its own things too: cutscene actors, minions, and so on. Running out of them is likely to crash the
+game. So on top of the soft limit there is a hard limit of 180 objects, counting everything on your
+client, not only ARRP actors. It cannot be raised.
 
 That is also why a scenario may wait even though you are below your soft limit: when the game
 itself fills the slots, during a cutscene for example, the hard limit kicks in first.

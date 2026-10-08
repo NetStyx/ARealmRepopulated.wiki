@@ -5,12 +5,13 @@ action and how several actors are kept in step.
 
 ## How actions run
 
-Each actor has its own list under it in the actor list (the `outline`). When a scenario starts a run, every actor
-appears at its start position and begins with its first action. When an action is done, the next
-one starts. Once all actors are through their list of actions, the run is over and, if the scenario loops,
-starts again from the top. See [Finishing and looping](#finishing-and-looping).
+Each actor has its own list of actions, shown under it in the outline. When a scenario starts a
+run, every actor appears at its start position and begins with its first action. When an action is
+done, the next one starts. Once all actors are through their list of actions, the run is over and,
+if the scenario loops, starts again from the top. See [Finishing and looping](#finishing-and-looping).
 
-The actors run side by side and do not wait for each other, unless you tell them to do so with a [Sync](#sync) action.
+The actors run side by side and do not wait for each other, unless you tell them to with a
+[Sync](#sync) action.
 
 ### Adding and arranging actions
 
@@ -26,7 +27,7 @@ with the trash button in the inspector (hold **Shift**) or through the right-cli
 
 Every action has an **Enabled** checkbox next to its name in the inspector. A disabled action stays
 in the list, but is skipped when the scenario runs. Handy for trying out a change without
-losing the original. Double clicking an action in the outline does the same.
+losing the original. Double-clicking an action in the outline does the same.
 
 ### Fields most actions share
 
