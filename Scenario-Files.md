@@ -1,14 +1,103 @@
 # Scenario Files
 
-Each scenario is stored as a single file on your computer.
+Each scenario is stored as a single file on your computer. This page covers where they live, how to
+share and back them up, and what happens when you edit them by hand.
 
-> 🚧 **This page is still being written.**
+## Where they are stored
 
-## Planned content
+```
+%APPDATA%\XIVLauncher\pluginConfigs\ARealmRepopulated\Scenarios\
+```
 
-- Where the files are stored:
-  `%APPDATA%\XIVLauncher\pluginConfigs\ARealmRepopulated\Scenarios\`
-- Sharing a scenario with someone else, and what does not travel with the file
-- Backing up and restoring your scenarios
-- Editing files by hand, and changes being picked up automatically
-- Scenarios from older plugin versions being upgraded
+The quickest way there is the folder button in the header of the **Scenarios** tab, which opens it
+in Explorer.
+
+Every scenario is one `.json` file with a random name like
+`0a28eebc-b90a-454a-afe8-c8caf0a20846.json`. The title lives inside the file, so the file name does
+not matter, and you can rename files freely. ARRP reads every `.json` file directly in that folder,
+but not in folders below it.
+
+A file holds everything ARRP needs: the location, the settings, the conditions, and every actor with
+its appearance and actions.
+
+## Sharing a scenario
+
+There are two ways to hand a scenario to someone else.
+
+**As text, through the clipboard**
+
+1. Open the scenario in the editor and click **Export to clipboard** at the bottom left.
+2. Paste the text wherever you like: a message, a forum post, a text file.
+3. The other person creates a new scenario with **+**, clicks **Import from clipboard**, and saves.
+
+**As a file**
+
+Send the `.json` file. The other person drops it into their scenario folder, and it shows up in the
+list right away.
+
+### The location travels along
+
+A scenario keeps the area it was made in. That is fine for a city or a field, but a scenario made in
+a house only runs in that exact house, on that world. After importing one, open the scenario title
+in the outline and click **Set to Current Location** while standing where it should run.
+
+### Duplicating a scenario
+
+There is no duplicate button in the list, but the clipboard does the job: export the scenario, click
+**+** for a new one, import, and save. Change the title so you can tell them apart.
+
+Copying the file in Explorer is not enough: two files with the exact same content show up as one
+scenario. Change something in the copy, the title for example, and both appear.
+
+## Backing up and restoring
+
+Copy the whole `Scenarios` folder somewhere safe. To restore, copy the files back. ARRP notices the
+new files on its own.
+
+It is worth doing before trying a new plugin version: when a version changes how scenarios are
+stored, older files are upgraded in place, and the original is not kept. See
+[Older scenarios](#older-scenarios).
+
+Deleting a scenario in the plugin window removes the file for good. It does not go to the recycle
+bin.
+
+## Editing files by hand
+
+ARRP watches the scenario folder. When a file is added, changed or deleted, the change is picked up
+within a moment:
+
+- **Added or changed:** the scenario restarts from the beginning with the new content.
+- **Deleted:** its actors disappear.
+
+Only that one scenario is affected. The same happens when you save in the editor or tick the
+checkbox in the list.
+
+If a file stops working after a hand edit, it is usually broken JSON: a missing comma or quote. ARRP
+shows no message in the game, but writes the reason to the Dalamud log (`/xllog`). Until the file is
+fixed, the old version may keep running, and the scenario cannot be opened in the editor.
+
+The rescan button in the **Scenarios** tab reads the whole folder again from scratch.
+
+## Older scenarios
+
+Every scenario file carries a version number. When ARRP finds a file from an older plugin version,
+it upgrades the file and saves it right away, so you do not have to do anything.
+
+The upgrade replaces the old file, so if you want to go back to an older plugin version later, keep
+a backup. Files from a newer plugin version are left alone.
+
+Text exported to the clipboard is not upgraded when imported, so exports from a much older version
+may not come out right. Sharing the file instead avoids that.
+
+## Troubleshooting
+
+**A scenario file does not show up in the list.**
+Check that it ends in `.json` and sits directly in the `Scenarios` folder. If it does, the file is
+probably broken. Look for the reason in `/xllog`.
+
+**A copied file does not show up as a second scenario.**
+Both files have the same content. Change the title in one of them.
+
+**An imported scenario does not start.**
+It still points at the place it was made. Use **Set to Current Location** in the editor. See
+[Scenario Editor](Scenario-Editor#the-location).

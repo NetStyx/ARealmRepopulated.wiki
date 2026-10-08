@@ -1,7 +1,7 @@
 # A Realm Repopulated
 
 **A Realm Repopulated** (ARRP) is a Dalamud plugin for Final Fantasy XIV that lets you place your own
-flavour NPCs into the game world and give them small scenarios. They can walk a path, turn around,
+flavor NPCs into the game world and give them small scenarios. They can walk a path, turn around,
 play emotes and animations, say something in a chat bubble, and loop.
 
 Everything happens on your own client. The actors exist only on your screen, and nothing is ever
@@ -21,7 +21,7 @@ sent to the server.
 **Managing the plugin**
 - [Settings](Settings): the options tab, actor limits and the server info bar entry
 - [Scenario Files](Scenario-Files): where scenarios are stored, backing them up and sharing them
-- [Plugin Integrations](Plugin-Integrations): working with Penumbra, Glamourer and Customize+
+- [Plugin Integrations](Plugin-Integrations): making your actors recognizable to other plugins
 
 **Help**
 - [FAQ](FAQ): common questions and troubleshooting
