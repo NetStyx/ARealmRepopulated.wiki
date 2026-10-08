@@ -6,26 +6,30 @@ and want them to handle certain aspects, you can let them work on these actors. 
 plugins are required, and ARRP does not talk to them. It only makes its actors recognizable to
 them.
 
-> **Please read before asking for help**
+> ⚠️ **Please read before asking for help** ⚠️
 >
 > A Realm Repopulated is distributed through the **official Dalamud plugin repository**. Plugins
 > listed there follow the Dalamud plugin guidelines, and those guidelines rule out official support
-> for third party plugins, meaning anything installed from a custom repository. The modding plugins
-> this page talks about are all third party plugins.
+> for third party plugins, meaning anything installed from a custom repository. Code from a custom
+> repository has not been reviewed against the standards of the official repository, so you run it
+> at your own risk. The popular modding plugins are widely used and trusted by the community, but
+> they are third party plugins all the same. As the author of ARRP, I support the principle behind
+> these guidelines and intend to uphold them.
 >
 > What that means for you:
 >
-> - **ARRP does not support these plugins.** This page explains how to make ARRP actors
->   recognizable to them, nothing more. Everything that happens inside those plugins (installing
->   them, setting up mods, designs or profiles, and any undefined behavior caused by the interaction
->   between the plugins) is outside of what ARRP can help with. Their own documentation and
->   communities are the right place for that.
-> - **Do not ask for help in the official Dalamud channels.** That includes the goatcorp GitHub
->   repositories and the XIVLauncher & Dalamud Discord. Their support only covers plugins from the
->   official repository, and questions about third party plugins are not allowed there.
-> - **Problems on the ARRP side** (the Integration tab, the stable actor name, the
->   **Leave appearance to other plugins** option) can be reported on the
+> - **I gladly help with everything on the ARRP side.** The Integration tab, the stable actor name
+>   and the **Leave appearance to other plugins** option are part of ARRP. If one of them does not
+>   work as described here, or something on this page is unclear, please open an issue on the
 >   [ARRP issue tracker](https://github.com/NetStyx/ARealmRepopulated/issues).
+> - **My support ends where ARRP hands the actor over.** ARRP makes its actors recognizable to other
+>   plugins, nothing more. Installing those plugins, setting up mods, designs or profiles, and any
+>   undefined behavior caused by the interaction between the plugins are outside of what I can help
+>   with. Their own documentation and communities know them best and are the right place to ask.
+> - **Please keep these questions out of the official Dalamud channels.** That includes the goatcorp
+>   GitHub repositories and the XIVLauncher & Dalamud Discord. Their support covers plugins from the
+>   official repository only, and questions about third party plugins, including how they work with
+>   ARRP, are not allowed there.
 
 ## How it works
 
