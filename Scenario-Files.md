@@ -43,11 +43,12 @@ in the outline and click **Set to Current Location** while standing where it sho
 
 ### Duplicating a scenario
 
-There is no duplicate button in the list, but the clipboard does the job: export the scenario, click
-**+** for a new one, import, and save. Change the title so you can tell them apart.
+There is no duplicate button in the list. Copy the file in Explorer, or go through the clipboard:
+export the scenario, click **+** for a new one, import, and save. Either way, change the title so you
+can tell them apart.
 
-Copying the file in Explorer is not enough: two files with the exact same content show up as one
-scenario. Change something in the copy, the title for example, and both appear.
+A copy that is switched on runs next to the original, so you see the same actors twice until you
+change or turn off one of them.
 
 ## Backing up and restoring
 
@@ -64,19 +65,22 @@ bin.
 ## Editing files by hand
 
 ARRP watches the scenario folder. When a file is added, changed or deleted, the change is picked up
-within a moment:
+within a moment. With [Auto load scenarios](Settings#auto-load-scenarios) on:
 
 - **Added or changed:** the scenario restarts from the beginning with the new content.
 - **Deleted:** its actors disappear.
 
 Only that one scenario is affected. The same happens when you save in the editor or tick the
-checkbox in the list.
+checkbox in the list. With the option off, the list still updates, but the running scenarios stay
+as they are until you reload.
 
-If a file stops working after a hand edit, it is usually broken JSON: a missing comma or quote. ARRP
-shows no message in the game, but writes the reason to the Dalamud log (`/xllog`). Until the file is
-fixed, the old version may keep running, and the scenario cannot be opened in the editor.
+If a file stops working after a hand edit, it is usually broken JSON: a missing comma or quote. The
+file then moves into a **Broken files** folder at the top of the scenario list. Hover the red
+warning sign next to it for the reason. Its actors are taken away, the same as for a deleted file,
+and the scenario cannot be opened in the editor. Save the fixed file and it returns to its place.
 
-The rescan button in the **Scenarios** tab reads the whole folder again from scratch.
+The rescan button in the **Scenarios** tab reads the whole folder again from scratch and restarts
+the scenarios of the area you are in, the same as `/arrp reload`.
 
 ## Older scenarios
 
@@ -86,17 +90,15 @@ it upgrades the file and saves it right away, so you do not have to do anything.
 The upgrade replaces the old file, so if you want to go back to an older plugin version later, keep
 a backup. Files from a newer plugin version are left alone.
 
-Text exported to the clipboard is not upgraded when imported, so exports from a much older version
-may not come out right. Sharing the file instead avoids that.
+Text imported from the clipboard is upgraded the same way, so exports from an older version come out
+right as well.
 
 ## Troubleshooting
 
 **A scenario file does not show up in the list.**
-Check that it ends in `.json` and sits directly in the `Scenarios` folder. If it does, the file is
-probably broken. Look for the reason in `/xllog`.
-
-**A copied file does not show up as a second scenario.**
-Both files have the same content. Change the title in one of them.
+Check that it ends in `.json` and sits directly in the `Scenarios` folder. If it does, look in the
+**Broken files** folder at the top of the list: the warning sign there tells you what is wrong with
+the file.
 
 **An imported scenario does not start.**
 It still points at the place it was made. Use **Set to Current Location** in the editor. See

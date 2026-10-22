@@ -10,20 +10,43 @@ Open the plugin with `/arrp`. The **Scenarios** tab lists your scenarios, those 
 first. Each row has:
 
 - **A checkbox** that turns the scenario on or off. Unticking it takes its actors away at once;
-  ticking it brings them out, if you are in the right area.
+  ticking it brings them out, if you are in the right area. With
+  [Auto load scenarios](Settings#auto-load-scenarios) off, this waits until you reload.
+- **The title**. A **(?)** next to it shows the description. A funnel icon means the scenario has
+  [conditions](Scenario-Conditions#seeing-the-status). A warning sign means the scenario starts over
+  almost instantly. See [Scenarios that restart too fast](Actions#scenarios-that-restart-too-fast).
 - **The location**, with a map button that opens the in-game map of that area. The name turns green
   when you are there.
-- **The title**. A **(?)** next to it shows the description. A funnel icon means the scenario has
-  [conditions](Scenario-Conditions#seeing-the-status).
 - **A wrench button** to open the scenario in the editor.
 - **A trash button** to delete it. It asks first, and a deleted scenario is gone for good.
 
 The checkbox in the **Location** header limits the list to the area you are in. It is ticked every
-time you open the window, so untick it to see everything. The search box filters by title.
+time you open the window, so untick it to see everything. The search box filters by title and
+group, and opens every group that holds a match.
+
+Files ARRP cannot read are collected in a **Broken files** folder at the top, whatever the location
+checkbox or the search. Hover the red warning sign for the reason. Only the trash button works
+there. See [Editing files by hand](Scenario-Files#editing-files-by-hand).
 
 In the header on the right, **+** creates a new scenario and the folder button opens the folder the
-scenario files are stored in. See [Scenario Files](Scenario-Files). The button on the left reads the
-folder again.
+scenario files are stored in. See [Scenario Files](Scenario-Files). The button in front of **Title**
+reads the folder again.
+
+### Groups
+
+Scenarios with a [group](#scenario-settings) sit in a folder in the list, and a `/` in the group
+nests one folder in another. `Garden/Moogles` and `Garden/Cooks` both end up in **Garden**, each in
+its own subfolder. Groups come first, then the scenarios without one.
+
+Click a group to fold it open. The number behind its name counts the scenarios inside, and they sit
+indented below it.
+
+The checkbox of a group turns all of them on or off at once. It shows a dash when only some are on,
+and clicking it then turns them all on. It only covers the scenarios the list currently shows, so
+with the **Location** filter on, scenarios in other areas keep their setting.
+
+A group only exists while a scenario uses it. Groups sort the list, nothing more: every scenario in
+a group still runs on its own, with its own conditions.
 
 ## Creating a scenario
 
@@ -45,7 +68,8 @@ Above them, a header bar sums up the scenario: its title, its area, its conditio
 it has, and whether it loops. An eye icon next to the area tells you whether you are standing in
 it. Actors only come out while you are.
 
-You can have several editors open at the same time, for different scenarios.
+You can have several editors open at the same time, for different scenarios. Each scenario opens in
+one editor only: editing a scenario that is already open brings its editor to the front.
 
 ### The outline
 
@@ -77,6 +101,9 @@ Click the scenario title at the top of the outline. The **General** tab holds:
 
 - **Title**: the name in the list and in the editor.
 - **Description**: a note for yourself, shown behind the **(?)** in the list.
+- **Group**: the folder the scenario sits in, in the [scenario list](#groups). Type a name, or pick
+  one your other scenarios already use from the arrow next to the field. Use `/` to nest groups,
+  like `Garden/Moogles`, and leave it empty to keep the scenario at the top.
 - **Loop scenario**: on by default. The scenario starts over once all actors are done. Off, it plays
   once, and comes back the next time you enter the area or use `/arrp reload`.
 - **Delay between loops**: seconds between the end of one run and the start of the next.
@@ -135,11 +162,6 @@ that its conditions hold. A scenario without actors never starts. See also
 
 **My changes do not show up in the world.**
 Changes only apply when you save. Use **Apply** to save without closing the editor.
-
-**My scenario switched itself back on or off.**
-The editor keeps the on/off state from the moment you opened it. If you tick or untick the scenario
-in the list while its editor is open, saving in the editor sets it back. Change it in the list after
-closing the editor.
 
 **I cannot find my scenario in the list.**
 The list only shows the area you are in. Untick the checkbox in the **Location** header.

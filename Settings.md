@@ -8,11 +8,14 @@ the window with `/arrp`. Every change takes effect and is saved right away.
 On by default. When you arrive in an area, ARRP loads every enabled scenario that belongs there,
 and after a cutscene it brings them back.
 
-With the option off, nothing loads on its own. Use `/arrp reload` to start the scenarios of the area
-you are in by hand.
+While the option is on, ARRP also watches the scenario files: when a file changes, its scenario
+restarts, whether you saved it in the editor, ticked its checkbox in the list or edited it by hand.
+See [Scenario Files](Scenario-Files).
 
-Scenario files are watched either way: when a file changes, its scenario restarts, whether you saved
-it in the editor or edited it by hand. See [Scenario Files](Scenario-Files).
+With the option off, nothing loads or restarts on its own, and saving or switching a scenario on or
+off has no effect until you reload. Use the rescan button in the **Scenarios** tab or
+`/arrp reload` to start the scenarios of the area you are in by hand. The rescan button turns yellow
+while changes in your area are waiting for a reload.
 
 ## The server info bar entry
 
@@ -76,6 +79,8 @@ The bottom of the plugin window shows the current numbers on every tab:
 
 ## The Info tab
 
-- **Help**: a quick start and an **Open wiki** button that brings you here.
+- **Help**: a quick start with a **Show the introduction again** button that reopens the
+  [first-start introduction](Getting-Started#the-first-start-introduction), and an **Open wiki**
+  button that brings you here.
 - **Changelog**: what changed in each version, newest first. The version you have installed is shown
   in green.

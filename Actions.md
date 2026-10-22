@@ -225,6 +225,18 @@ done. Then:
 
 Both settings are on the scenario itself. See [Scenario Editor](Scenario-Editor#scenario-settings).
 
+### Scenarios that restart too fast
+
+A looping scenario whose actors have nothing that takes time, like a **Wait** with a duration or a
+path to walk, finishes a run in a blink and starts the next one right away, over and over. ARRP
+keeps an eye on how long the runs take, counting the **Delay between loops**. Once the last 10 runs
+took less than half a second on average, the scenario waits an extra second between runs. A
+notification tells you which scenario it is, and it gets a warning sign in the
+[scenario list](Scenario-Editor#the-scenario-list). Hovering the sign shows the average.
+
+Give an actor something that lasts, or set a **Delay between loops**. The measuring starts over
+when you save the scenario, so the sign goes away once the runs are long enough again.
+
 An actor that was despawned at the end of a run stays hidden in the next one, until a **Spawn**
 action brings it back. To have it appear fresh each time, start its list with **Spawn**.
 

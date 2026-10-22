@@ -26,8 +26,21 @@ There is no limit on actors per scenario, but there is one across all scenarios 
 
 ### The name
 
-The **Name** field is a label for you, to tell your actors apart in the editor. The button next to
-it rolls a new random one. In the game world the actor has no visible name.
+The **Name** field tells your actors apart in the editor. The button next to it rolls a new random
+one.
+
+**Display actor name** decides whether that name also shows above the actor in the game world, the
+same way names show above other characters:
+
+- **Never**: no name above the actor. This is the default, so your existing actors look the same as
+  before.
+- **Always**: the name shows, whatever your own nameplate settings say.
+- **Game default**: the name follows your nameplate setting for NPC names in the Character
+  Configuration. If NPC names only show when targeted, the name stays hidden, because you can never
+  target an actor.
+
+Like the game, a name gets smaller with distance and fades out at 50 yalms. An actor with an empty
+name never shows one.
 
 ## The actor inspector
 

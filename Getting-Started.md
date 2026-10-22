@@ -17,16 +17,17 @@ installer.
 ## The commands
 
 - `/arrp` opens the plugin window, or closes it if it is already open.
-- `/arrp reload` throws away every scenario in the current area and starts them again from the
-  beginning. Handy after a cutscene, or whenever actors got out of step.
+- `/arrp reload` reads the scenario files again, throws away every scenario in the current area
+  and starts them again from the beginning. Handy after a cutscene, or whenever actors got out of
+  step. The rescan button in the **Scenarios** tab does the same.
 
 The plugin window has three tabs:
 
 - **Scenarios**: your scenarios, and where you create and edit them. See
   [Scenario Editor](Scenario-Editor).
 - **Options**: see [Settings](Settings).
-- **Info**: a short help page with a button that opens this wiki, and the changelog of every
-  version.
+- **Info**: a short help page with buttons that open this wiki or the first-start introduction,
+  and the changelog of every version.
 
 ## The first-start introduction
 
@@ -42,7 +43,8 @@ explains in a few lines what ARRP is for, and has two buttons worth pressing:
 The demo is an ordinary scenario. Open it in the editor to see how it is put together, or delete it
 once you have seen enough.
 
-The introduction shows up only once. After you close it, it does not come back.
+The introduction shows up on its own only once. To see it again, press **Show the introduction
+again** on the help page of the **Info** tab.
 
 ## Your first scenario
 

@@ -99,7 +99,3 @@ No weather is ticked, so the condition is ignored. The yellow warning on it says
 **The actors stay after the time is up.**
 They finish their current run first. With a long run or a long endless action, that can take a
 while. See [Finishing and looping](Actions#finishing-and-looping).
-
-**A scenario with an inverted Chance always shows as not met in the editor.**
-The editor does not roll the dice for its header. Check the funnel icon in the scenario list
-instead, which counts the chance.
