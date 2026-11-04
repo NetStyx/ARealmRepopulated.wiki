@@ -110,14 +110,22 @@ Plays an animation straight from the pool of animations in the game, the ones em
 built from. That gives you a lot more than the emote list, like the working or idling animations of
 NPCs in town.
 
-- **Add Timeline** adds a slot. Several slots play at the same time, for example one for the body
-  and one for the face.
-- Click the list button in a slot to pick an animation, or type its **Timeline ID**.
+- **Add Timeline** adds an animation. Several animations play at the same time, for example one for
+  the body and one for the face.
+- Click the list button to pick an animation, or type its **Timeline ID**.
+- **Slot** shows where on the actor an animation plays: the whole body, the upper body, the face and
+  so on. The game decides that for each animation, and only one animation per slot can play, so the
+  list does not offer animations for a slot that is already used.
 - **Copy NPC** is the easy way: it lists the NPCs within 10 yalms of you, and copies whatever the one
-  you pick is playing right now. It replaces all slots.
+  you pick is playing right now. It replaces all animations.
 
-With a **Duration**, the action ends after that time. Without one, it ends when the animations end,
-which for a looping animation is never.
+With a **Duration**, the action ends after that time. Without one, it ends when every animation with
+**Wait** ticked has finished, which for a looping animation is never. Untick **Wait** and the action
+does not wait for that animation.
+
+The action never stops its animations. Whatever is still playing when it ends carries on into the
+following actions until another action replaces it. That is how you chain animations: put several
+Timeline actions in a row, or keep a face animation going while the actor walks a path.
 
 Not every animation works on every model. If nothing happens, the animation probably does not
 exist for that race or creature.
@@ -221,7 +229,8 @@ done. Then:
   again or use `/arrp reload`.
 - **With looping**, ARRP waits the **Delay between loops**, puts every actor back on its start
   position and starts the lists from the top. A looping scenario whose
-  [conditions](Scenario-Conditions) no longer hold ends instead, and comes back once they do.
+  [conditions](Scenario-Conditions) no longer hold ends instead, and comes back once they do. It can
+  also end mid-run or not at all, see [Choosing when it ends](Scenario-Conditions#choosing-when-it-ends).
 
 Both settings are on the scenario itself. See [Scenario Editor](Scenario-Editor#scenario-settings).
 
@@ -243,8 +252,8 @@ action brings it back. To have it appear fresh each time, start its list with **
 ## Troubleshooting
 
 **The scenario never loops.**
-Some actor is stuck in an action that never ends: a **Wait**, **Idle** or **Timeline** without a
-duration, or a looping **Emote** without one. Give it a **Duration**. An actor without any actions
+Some actor is stuck in an action that never ends: a **Wait** or **Idle** without a duration, a
+looping **Emote** without one, or a **Timeline** without one that waits for a looping animation. Give it a **Duration**. An actor without any actions
 does the same, the outline marks it with a yellow warning sign.
 
 **Actors do not wait for each other.**

@@ -47,9 +47,9 @@ name never shows one.
 Select an actor in the outline and the inspector shows its tabs:
 
 - **General**: the name, where the actor stands, and whether it looks at you.
-- **Setup**: where the appearance comes from, plus scale and voice.
-- **NPC Model**: the appearance values, for reference.
-- **NPC Equipment**: the gear the actor wears, for reference.
+- **Setup**: where the appearance comes from, **Randomize**, scale and voice.
+- **NPC Model**: the character editor for clan, face, hair and body.
+- **NPC Equipment**: the gear, weapons, dyes and facewear.
 
 ## Placement
 
@@ -60,8 +60,8 @@ scenario starts a run.
   is standing right now.
 - **Rotation**: the direction the actor faces. The button next to it copies your characters
   facing.
-- **Snap to surface**: on by default. See [Standing on things](#standing-on-things).
 - **Draw Offset**: shifts only the model, not the actor. See [The draw offset](#the-draw-offset).
+- **Snap to surface**: on by default. See [Standing on things](#standing-on-things).
 
 > **Rule of thumb:** walk to the spot, face the way the actor should face, and click both "set to
 > current" buttons. Fine-tune with the marker in the world afterwards.
@@ -119,8 +119,8 @@ The **Setup** tab has six buttons. Each one replaces the whole appearance of the
   draws a line to that NPC, so you can tell which is which.
 - **Pick from yourself**: copies your own character.
 - **Pick from target**: copies whoever you have targeted. Greyed out without a target.
-- **Pick from preset**: a list of battle NPCs from the game. See
-  [Battle NPC presets](#battle-npc-presets).
+- **Pick from all NPCs**: searches every named NPC and battle NPC in the game, so you dont have to
+  travel to them. See [The NPC list](#the-npc-list).
 - **Import from file**: loads a `.chara` file. See [Character files](#character-files).
 - **Import from clipboard**: the same, but from copied `.chara` text.
 
@@ -130,8 +130,8 @@ character creators palette.
 
 ### Step 2: Adjust what is left
 
-Below the buttons you see the race, tribe and gender the appearance came with, and a few things you
-can change:
+Below the buttons you see the race, tribe and gender the appearance came with, and two things you
+can change right there:
 
 - **Actor scale**: makes the actor bigger or smaller, on top of the height from its appearance. The
   game uses the same thing for the giant and tiny versions of its own NPCs. The slider goes from
@@ -139,21 +139,21 @@ can change:
 - **Voice**: the voice used for emotes that come with a voice line, like `/cheer`. You can choose
   any voice the character creator offers for that race, tribe and gender, or **None**. Only human
   models have this; monsters always use their own sounds.
-- **Hide Weapons** and **Hide Headgear**: both are ticked for new actors and for imported files.
 
-Gear, dyes, face and race cannot be edited here. To change them, set them up on a character or in
-a character file, and take the appearance over again.
+Everything else lives on the next two tabs. See [The character editor](#the-character-editor).
 
-### Battle NPC presets
+### The NPC list
 
-**Pick from preset** opens a list of the battle NPCs in the game, the enemies and creatures you
-fight. Pick a category and search by name. One click takes the preset and closes the list.
+**Pick from all NPCs** opens one list of the people and creatures in the game. Event NPCs are the
+ones you talk to, battle NPCs the ones you fight. Pick a category and a source, then search by name.
+One click takes the NPC and closes the list. The same person often shows up several times, once per
+outfit.
 
-This is the way to get monsters and other non-human models into a scenario. A preset brings its
-model, its size, and its gear and weapons if it has any. It brings no voice.
+This is the way to get monsters and other non-human models into a scenario. An entry brings its
+model, its size, and its gear, weapons and facewear if it has any. It brings no voice.
 
-The list comes from community data that pairs the names in the game with its models, so some
-entries can be wrong or missing. If a preset looks off, try a neighbor with the same name.
+The battle NPCs come from community data that pairs the names in the game with its models, so some
+entries can be wrong or missing. If one looks off, try a neighbor with the same name.
 
 ### Character files
 
@@ -169,14 +169,80 @@ boxes are ticked after an import.
 **Import from clipboard** does the same for `.chara` text you copied. The button flashes
 "Import success!" or "Import failed!" for a moment, so you know whether it worked.
 
-### NPC Model and NPC Equipment
+### Randomizing an actor
 
-These two tabs show what the actor currently looks like: the face, hair and body values on **NPC
-Model**, and the item in every gear slot on **NPC Equipment**. They are there to check what an
-appearance contains. To change something, pick a new source on the **Setup** tab.
+**Randomize** on the **Setup** tab creates a stranger. With your current location as the **NPC
+source**, they fit the area you are in. ARRP looks at the people who live in your current zone: the
+clan and the outfit come from them, while hair, face and body come from anyone of that clan in the
+game. Randomizing in Limsa gives you plenty of Sea Wolves, Tuliyollal gives you Helions, and all
+without two actors looking alike.
 
-**Advanced Colors** at the end of **NPC Model** says whether the appearance carries exact colors
-from outside the character creators palette.
+With **All known NPCs**, the look comes from people all over the game.
+
+Tick what you like under **Lock** and randomize again to change only the rest. Hair, face and body
+only fit the clan they were made for, so locking one of them locks the clan too. A randomized actor
+gets a voice, but no weapons.
+
+Zones with too few people, like your own house, borrow from all over the game instead.
+
+## The character editor
+
+The **NPC Model** and **NPC Equipment** tabs change the actor directly. Nothing reaches the actor in
+the scenario until you save, same as every other setting in the editor.
+
+### The preview
+
+Click the eye icon at the top of an actor, next to the trash can, and a preview actor stands 2 yalms
+in front of you. It stays where it appeared, so you can walk around it, and it follows your changes
+a moment after you stop dragging a slider. It stays on every tab of the actor, and goes away when
+you click the eye again, select an action or the scenario, or close the editor.
+
+The preview exists only for you and only while you edit, which also means you can work on an actor
+from anywhere, even outside its scenarios zone.
+
+### NPC Model
+
+This tab offers what the character creator offers, and it asks the game for the options of each
+clan. That is why you see **Ear Size** on an Elezen and **Tail Length** on a Miqote.
+
+Picking another **Clan** or **Gender** resets the face, hair, body and colors to the defaults of the
+new clan, because those values dont carry over. **Body type** is there for elders and children, but
+the game doesnt have them for every clan, so the ones it lacks are greyed out. A character file with
+such a body type spawns as **Normal**. Elders and children also have far fewer faces and hairstyles,
+so **Face**, **Hairstyle** and the tail or ear shape only list what exists for them, as plain numbers.
+
+**Faces and hairstyles** open a list when you click them. If NPCs of the clan use more than the
+character creator offers, those sit on a **Special** tab, as numbered buttons because the game has
+no icons for them.
+
+**Colors** open a palette when you click them. Next to it sits a free color picker for anything the
+palette doesnt have. Lip colors also get an opacity there, and skin colors a muscle tone, which
+works alongside the **Muscle Tone** slider. If a swatch shows an exact color, its tooltip tells you.
+Picking a palette color replaces it, and only for that one color.
+Lip and face paint colors come in **Strong** and **Light** tabs. Both hold the same colors, the light
+ones just cover less.
+
+NPCs often use faces and hairstyles the character creator doesnt have. They keep working here, the
+editor just shows their number instead of a picture.
+
+Monsters and other non-human models have no character options, so the tab stays empty for them.
+
+### NPC Equipment
+
+Click a slot to search for an item, or pick **Nothing** to empty it. The two swatches next to it are
+the dyes. You can set them on every item, even ones you cant dye in the game, since NPCs wear dyes on
+those too. If a model has no place for a dye, it just doesnt show.
+
+Gear only NPCs wear has no name or icon. It shows up as `(?)` with its model number and variant, and
+the list above the search can narrow things down to **Items** or **NPC gear**. Search for the number
+if you know it, or turn on the preview and click through. Not all gear fits every model, and an
+unsupported combination results in visual glitches.
+
+Picking a weapon that comes in pairs fills the off hand as well.
+
+**Hide Weapons** and **Hide Headgear** are ticked for new actors and for imported files. Picking a
+weapon or a hat unticks them, so you see what you just picked. **Close visor** works on headgear
+that has one, and Viera actors also get **Hide ears**.
 
 ## What actors cannot do
 
@@ -201,6 +267,14 @@ the actor still floats, check the **Draw Offset**.
 
 **The actor does not look at me.**
 Check **Track player position**, and come within about 4 yalms. Some models cannot turn their head.
+
+**The preview actor doesnt show up.**
+Click the eye icon at the top of the actor, and keep the actor itself selected rather than one of
+its actions. It needs a moment to appear after you stop changing things. Actors whose appearance
+comes from another plugin dont have a preview.
+
+**The actor in the scenario still looks the same after my edits.**
+Save the scenario. The preview shows your edits right away, the scenario actor only after saving.
 
 **Import failed.**
 The file or the clipboard does not contain a `.chara` character. Files need at least a race, tribe

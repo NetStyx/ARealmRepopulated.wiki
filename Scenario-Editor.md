@@ -104,9 +104,14 @@ Click the scenario title at the top of the outline. The **General** tab holds:
 - **Group**: the folder the scenario sits in, in the [scenario list](#groups). Type a name, or pick
   one your other scenarios already use from the arrow next to the field. Use `/` to nest groups,
   like `Garden/Moogles`, and leave it empty to keep the scenario at the top.
-- **Loop scenario**: on by default. The scenario starts over once all actors are done. Off, it plays
-  once, and comes back the next time you enter the area or use `/arrp reload`.
-- **Delay between loops**: seconds between the end of one run and the start of the next.
+
+The **Playback** tab decides how the scenario plays:
+
+- **Loop scenario**: on by default. The scenario starts over once all actors are done, after the
+  delay in seconds set next to the checkbox. Off, it plays once, and comes back the next time you
+  enter the area or use `/arrp reload`.
+- **When conditions fail**: whether the actors finish their run, leave right away or stay once the
+  [conditions](Scenario-Conditions#choosing-when-it-ends) stop holding.
 
 The **Conditions** tab decides when the scenario runs. See [Scenario Conditions](Scenario-Conditions).
 
